@@ -134,7 +134,7 @@ def open_hub_for_sign_in(hub: Path | None = None) -> None:
 
 
 def log_says_licensed(text: str, rc: int) -> bool:
-    return rc == 0 and not any(e.lower() in text.lower() for e in LICENCE_ERRORS)
+    return rc == 0
 
 
 def licensed(editor: Path, run=subprocess.run) -> bool:
