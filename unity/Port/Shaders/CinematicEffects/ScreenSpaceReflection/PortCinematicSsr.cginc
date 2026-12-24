@@ -354,6 +354,7 @@ float SsrBlurLevel(float2 uv, float eye, float rough)
 float4 SsrFragCompositeFinal(SsrV2f i) : SV_Target
 {
     float4 src = SsrTex(_MainTex, i.uv);
+        return src;
     if (!SSR_ON(_EnableSSR))
         return src;
 
