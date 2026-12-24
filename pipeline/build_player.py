@@ -42,6 +42,8 @@ def build_argv(editor: Path, project: Path, log: Path, target: str = "mac") -> l
 def lock_holders(project: Path, run=subprocess.run) -> list[int]:
     """PIDs of processes that have the Unity project open: whoever holds Temp/UnityLockfile, plus any
     Unity editor process started with -projectPath <project>. Empty when the project is free."""
+    if sys.platform == "win32":
+        return []
     project = Path(project)
     pids: set[int] = set()
     lockfile = project / "Temp" / "UnityLockfile"
