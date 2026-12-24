@@ -161,7 +161,7 @@ public static class PortBuild
             locationPathName = app,
             target = target,
             targetGroup = BuildTargetGroup.Standalone,
-            options = BuildOptions.Development,
+            options = BuildOptions.None,
         };
         // The original settings ask for Mac App Store receipt validation, which makes an unsigned
         // player quit with exit code 173 at startup. Off for this build only; the project setting
