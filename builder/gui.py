@@ -344,6 +344,7 @@ class Window(QWidget):
                 out = self.s.build(c, lambda f, m: self.bridge.progress.emit(f, m), self.bridge.log.emit)
                 self.bridge.finished.emit(out, "")
             except Exception as e:  # noqa: BLE001
+                import traceback; self.bridge.log.emit(traceback.format_exc())
                 self.bridge.finished.emit(None, str(e))
 
         threading.Thread(target=work, daemon=True).start()
